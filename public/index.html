@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hallo! Central</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=20260401-3" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="navbar-shell">
+          <div class="navbar-logo">Hallo!</div>
+
+          <div class="navbar-links">
+            <nav class="main-nav">
+              <button id="navConnections" class="nav-btn active" type="button">Conexoes</button>
+              <button id="navChat" class="nav-btn" type="button">Chat</button>
+              <button id="navChatbot" class="nav-btn" type="button">Chatbot</button>
+            </nav>
+          </div>
+
+          <button id="loginButton" class="btn nav-cta" type="button">Entrar</button>
+        </div>
+      </header>
+
+      <section class="status-row">
+        <div>
+          <span id="statusBadge" class="badge" data-state="idle">Aguardando</span>
+          <p id="statusText">Nenhuma conexao selecionada.</p>
+        </div>
+        <div class="status-right">
+          <p id="accountText">Conta: -</p>
+          <div class="action-buttons">
+            <button id="reconnectButton" class="btn btn-reconnect" type="button">Reconectar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="connectionsView" class="view-section">
+        <div class="connections-layout">
+          <aside class="register-panel">
+            <h2>Novo numero</h2>
+            <p>Cadastre um numero para iniciar uma nova conexao de WhatsApp.</p>
+            <form id="connectionForm" class="connection-form">
+              <label>
+                Nome da conexao
+                <input id="connectionNameInput" name="name" type="text" placeholder="Ex: Comercial 01" />
+              </label>
+              <label>
+                Numero (opcional)
+                <input id="connectionPhoneInput" name="phone" type="text" placeholder="Ex: 5541999999999" />
+              </label>
+              <button id="connectionSubmitButton" class="btn btn-connect" type="submit">Cadastrar conexao</button>
+            </form>
+          </aside>
+
+          <section class="connections-list-panel">
+            <div class="panel-title">
+              <h2>Numeros cadastrados</h2>
+              <span id="connectionCount" class="counter">0</span>
+            </div>
+            <div class="connections-toolbar">
+              <label class="connection-picker" for="connectionSelect">
+                <span>Conexao ativa</span>
+                <select id="connectionSelect"></select>
+              </label>
+              <button id="connectionQrButton" class="btn btn-connect" type="button">Novo QR dessa conexao</button>
+            </div>
+            <div id="connectionCards" class="connection-cards"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="chatView" class="view-section" hidden>
+        <section class="workspace">
+          <aside class="chat-list-panel">
+            <div class="panel-title">
+              <h2>Contatos recentes</h2>
+              <span id="chatCount" class="counter">0</span>
+            </div>
+            <div id="chatList" class="chat-list"></div>
+          </aside>
+
+          <section class="chat-panel">
+            <header class="chat-header">
+              <h2 id="chatTitle">Selecione uma conversa</h2>
+              <p id="chatSubtitle">As mensagens do contato aparecerao aqui.</p>
+            </header>
+            <div id="messageList" class="message-list">
+              <p class="placeholder">Nenhuma conversa selecionada.</p>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section id="chatbotView" class="view-section" hidden>
+        <section class="chatbot-canvas-shell">
+          <button id="chatbotNodeFab" class="chatbot-node-fab" type="button" aria-label="Novo bloco">+</button>
+          <button id="chatbotFlowFab" class="chatbot-flow-fab" type="button" aria-label="Selecionar flow">=</button>
+
+          <section id="chatbotFlowPicker" class="chatbot-flow-picker" hidden>
+            <p class="chatbot-flow-picker-title">Flows salvos</p>
+            <div id="chatbotFlowPickerList" class="chatbot-flow-picker-list"></div>
+          </section>
+
+          <div class="chatbot-canvas-topbar">
+            <p class="chatbot-top-note">Editor por blocos: arraste o pontinho de saida para conectar no proximo bloco</p>
+
+            <label class="chatbot-toggle-inline" for="chatbotEnabledInput">
+              <input id="chatbotEnabledInput" type="checkbox" />
+              <span>Chatbot da conexao ligado</span>
+            </label>
+
+            <div class="chatbot-top-actions">
+              <button id="chatbotSaveFlowButton" class="btn btn-connect" type="button">Salvar flow</button>
+              <button id="chatbotClearFlowDraftButton" class="btn btn-reconnect" type="button">Novo flow</button>
+              <button id="chatbotDeleteFlowButton" class="btn btn-reconnect" type="button">Excluir flow</button>
+            </div>
+          </div>
+
+          <div id="chatbotFlowDraftList" class="chatbot-canvas-stage">
+            <p class="placeholder">Clique no botao + para criar blocos.</p>
+          </div>
+          <p id="chatbotFlowMessage" class="chatbot-canvas-message"></p>
+
+        </section>
+      </section>
+
+      <section id="chatbotNodeModal" class="chatbot-node-modal" hidden>
+        <div class="chatbot-node-modal-card">
+          <h3 id="chatbotNodeModalTitle">Novo bloco</h3>
+          <form id="chatbotNodeForm" class="chatbot-node-form">
+            <label>
+              Nome do bloco
+              <input id="chatbotNodeLabelInput" type="text" placeholder="Ex: Resposta inicial" />
+            </label>
+
+            <label>
+              Gatilhos (uma linha por gatilho)
+              <textarea id="chatbotNodeTriggersInput" rows="4" placeholder="Ex: oi&#10;ola&#10;bom dia"></textarea>
+            </label>
+
+            <label>
+              Resposta
+              <textarea id="chatbotNodeReplyTextInput" rows="4" placeholder="Mensagem que o bot vai enviar"></textarea>
+            </label>
+
+            <label id="chatbotNodeNextActionField">
+              Continuar para (pode selecionar varios)
+              <select id="chatbotNodeNextActionInput" multiple size="6">
+                <option value="">Fim do flow</option>
+              </select>
+            </label>
+
+            <div class="chatbot-node-modal-actions">
+              <button id="chatbotNodeDeleteButton" class="btn btn-reconnect" type="button">Excluir</button>
+              <button id="chatbotNodeCancelButton" class="btn btn-reconnect" type="button">Cancelar</button>
+              <button id="chatbotNodeSaveButton" class="btn btn-connect" type="submit">Salvar bloco</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="qrPanel" class="qr-panel" hidden>
+        <div class="qr-card">
+          <h3 id="qrTitle">Escaneie o QR Code</h3>
+          <p>No celular: WhatsApp > Aparelhos conectados > Conectar um aparelho.</p>
+          <img id="qrImage" alt="QR Code" />
+          <div class="qr-actions">
+            <button id="qrConnectButton" class="btn btn-connect" type="button">Gerar Novo QR</button>
+            <button id="qrCloseButton" class="btn btn-reconnect" type="button">Fechar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="authPanel" class="auth-panel" hidden>
+        <div class="auth-card">
+          <h3>Login do Painel</h3>
+          <p>Entre para acessar conexoes e conversas.</p>
+          <form id="authForm" class="auth-form">
+            <label>
+              Usuario
+              <input id="authUserInput" name="username" type="text" autocomplete="username" required />
+            </label>
+            <label>
+              Senha
+              <input id="authPassInput" name="password" type="password" autocomplete="current-password" required />
+            </label>
+            <button id="authSubmitButton" class="btn btn-connect" type="submit">Entrar</button>
+            <p id="authMessage" class="auth-message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js?v=20260402-2"></script>
+  </body>
+</html>
